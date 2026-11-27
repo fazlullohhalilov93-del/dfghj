@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCENTORIA — Твой аромат. Твоя история.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Экран загрузки / Плавный переход между секциями -->
+  <div class="page-transition" id="pageTransition">
+    <div class="transition-logo">SCENTORIA</div>
+  </div>
+
+  <!-- Навигация -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" data-nav>SCENTORIA</a>
+      <nav class="nav">
+        <a href="#catalog" data-nav>Коллекция</a>
+        <a href="#aroma-finder" class="nav-highlight" data-nav>Aroma Finder</a>
+        <a href="#gifts" data-nav>Подарки и сеты</a>
+        <a href="#about" data-nav>О бренде</a>
+        <a href="#contacts" data-nav>Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="favBtn" aria-label="Избранное">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge" id="favCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Корзина">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. ГЛАВНАЯ СТРАНИЦА (HERO) -->
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="container hero-grid">
+      <div class="hero-content reveal-up">
+        <span class="eyebrow">HAUTE PARFUMERIE • PARIS & GRASSE</span>
+        <h1 class="hero-title shimmer-gold">SCENTORIA</h1>
+        <p class="hero-slogan">«Твой аромат. Твоя история.»</p>
+        <p class="hero-desc">
+          Коллекция редких экстрактов и авторских композиций. Откройте парфюм, который становится продолжением вашего характера, настроения и внутреннего света.
+        </p>
+        <div class="hero-buttons">
+          <a href="#catalog" class="btn btn-gold" data-nav>Открыть коллекцию</a>
+          <a href="#aroma-finder" class="btn btn-outline" data-nav>Пройти Aroma Finder</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>520+</strong><span>Нишевых ароматов</span></div>
+          <div><strong>32%</strong><span>Концентрация Extrait</span></div>
+          <div><strong>48 ч</strong><span>Шлейф и стойкость</span></div>
+        </div>
+      </div>
+
+      <!-- Большой 3D-флакон с эффектом стекла и параллакса -->
+      <div class="hero-bottle-stage" id="heroBottleStage">
+        <div class="bottle-halo"></div>
+        <div class="bottle-3d" id="heroBottle3D">
+          <div class="bottle-cap">
+            <div class="cap-ridge"></div>
+          </div>
+          <div class="bottle-neck"></div>
+          <div class="bottle-glass">
+            <div class="glass-reflection"></div>
+            <div class="bottle-liquid"></div>
+            <div class="bottle-label">
+              <span class="label-top">EXTRAIT DE PARFUM</span>
+              <span class="label-brand">SCENTORIA</span>
+              <span class="label-name">L'OR NOIR</span>
+              <span class="label-vol">100 ML • 3.4 FL.OZ</span>
+            </div>
+          </div>
+          <div class="bottle-shadow"></div>
+        </div>
+        <div class="floating-note note-1">Шафран</div>
+        <div class="floating-note note-2">Чёрная амбра</div>
+        <div class="floating-note note-3">Уд & Ваниль</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. УНИКАЛЬНАЯ ФУНКЦИЯ — AROMA FINDER -->
+  <section class="section finder-section" id="aroma-finder">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">ПЕРСОНАЛЬНЫЙ ПОДБОР</span>
+        <h2 class="section-title">Aroma Finder</h2>
+        <p class="section-subtitle">Ответьте на 4 вопроса о вашем стиле и настроении — наш алгоритм подберёт идеальную ольфакторную формулу.</p>
+      </div>
+
+      <div class="finder-card glass-panel" id="finderContainer">
+        <div class="finder-progress">
+          <div class="finder-progress-bar" id="finderProgress"></div>
+        </div>
+        <div id="finderStepContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. КАТАЛОГ ПАРФЮМЕРИИ -->
+  <section class="section catalog-section" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">ЭКСКЛЮЗИВНАЯ БИБЛИОТЕКА • 520+ АРОМАТОВ</span>
+          <h2 class="section-title">Каталог парфюмерии</h2>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск по названию, бренду или ноте (уд, ваниль, бергамот)..." />
+        </div>
+      </div>
+
+      <!-- Категории -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="all">Все ароматы (524)</button>
+        <button class="tab-btn" data-cat="women">Женские</button>
+        <button class="tab-btn" data-cat="men">Мужские</button>
+        <button class="tab-btn" data-cat="unisex">Унисекс</button>
+        <button class="tab-btn" data-cat="niche">Нишевые</button>
+        <button class="tab-btn" data-cat="oriental">Восточные</button>
+        <button class="tab-btn" data-cat="bestseller">Новинки и бестселлеры</button>
+      </div>
+
+      <!-- Расширенные фильтры -->
+      <div class="filters-bar glass-panel">
+        <div class="filter-group">
+          <label>Тип аромата</label>
+          <select id="filterFamily">
+            <option value="all">Все семейства</option>
+            <option value="woody">Древесные</option>
+            <option value="oriental">Восточные / Пряные</option>
+            <option value="floral">Цветочные</option>
+            <option value="fresh">Свежие / Цитрусовые</option>
+            <option value="sweet">Сладкие / Гурманские</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Бренд</label>
+          <select id="filterBrand">
+            <option value="all">Все дома</option>
+            <option value="Scentoria Privé">Scentoria Privé</option>
+            <option value="Maison Lumière">Maison Lumière</option>
+            <option value="Atelier Noir">Atelier Noir</option>
+            <option value="Velours Grasse">Velours Grasse</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Стойкость</label>
+          <select id="filterLongevity">
+            <option value="all">Любая</option>
+            <option value="Высокая (12+ ч)">Высокая (12+ ч)</option>
+            <option value="Экстра (24+ ч)">Экстра (24+ ч)</option>
+            <option value="Средняя (6-8 ч)">Средняя (6-8 ч)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Объём</label>
+          <select id="filterVolume">
+            <option value="all">30 / 50 / 100 мл</option>
+            <option value="30">30 мл</option>
+            <option value="50">50 мл</option>
+            <option value="100">100 мл</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Нота пирамиды</label>
+          <select id="filterNote">
+            <option value="all">Все ноты</option>
+            <option value="Бергамот">Бергамот (Верхняя)</option>
+            <option value="Шафран">Шафран (Верхняя)</option>
+            <option value="Роза">Дамасская роза (Сердце)</option>
+            <option value="Уд">Агаровое дерево / Уд (База)</option>
+            <option value="Ваниль">Мадагаскарская ваниль (База)</option>
+            <option value="Амбра">Серая амбра (База)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Цена до: <strong id="priceValue">45 000 ₽</strong></label>
+          <input type="range" id="filterPrice" min="10000" max="50000" step="1000" value="45000" />
+        </div>
+        <button class="btn-reset" id="resetFilters">Сбросить</button>
+      </div>
+
+      <!-- Сетка товаров -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ: ПОДАРОЧНАЯ УПАКОВКА И НАБОРЫ ПРОБНИКОВ -->
+  <section class="section cream-section" id="gifts">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">ИСКУССТВО ДАРИТЬ</span>
+        <h2 class="section-title dark-text">Подарочные наборы и Discovery-сеты</h2>
+        <p class="section-subtitle dark-muted">Познакомьтесь с культовыми ароматами Scentoria в формате миниатюр или оформите заказ в фирменном футляре с каллиграфической открыткой.</p>
+      </div>
+
+      <div class="gifts-grid">
+        <div class="gift-card">
+          <div class="gift-badge">ХИТ ПРОДАЖ</div>
+          <div class="gift-visual discovery-visual">
+            <div class="mini-vials">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <h3>Discovery Set «Пять граней»</h3>
+          <p>5 миниатюр по 5 мл: L'Or Noir, Velvet Rose, Bergamot Soleil, Amber Mystique и Cedar Smoke. Идеально для знакомства с коллекцией.</p>
+          <div class="gift-footer">
+            <span class="gift-price">6 900 ₽</span>
+            <button class="btn btn-dark" onclick="addGiftToCart('Discovery Set «Пять граней» (5×5 мл)', 6900)">В корзину</button>
+          </div>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-badge">ЭКСКЛЮЗИВ</div>
+          <div class="gift-visual box-visual">
+            <div class="luxury-box">
+              <div class="ribbon-h"></div>
+              <div class="ribbon-v"></div>
+              <div class="box-seal">S</div>
+            </div>
+          </div>
+          <h3>Королевская подарочная упаковка</h3>
+          <p>Шкатулка из чёрного бархата с золотым тиснением, шёлковая бумага тишью с ароматом бренда и персональная открытка с вашим текстом.</p>
+          <div class="gift-footer">
+            <span class="gift-price">1 500 ₽</span>
+            <button class="btn btn-dark" onclick="openGiftModal()">Добавить открытку</button>
+          </div>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-badge">ПРЕМИУМ</div>
+          <div class="gift-visual trio-visual">
+            <div class="trio-bottles">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <h3>Нишевый гардероб «Вечер и День»</h3>
+          <p>Три флакона по 30 мл в дорожном кожаном кофре ручной работы. Позволяет менять звучание аромата в течение дня.</p>
+          <div class="gift-footer">
+            <span class="gift-price">24 500 ₽</span>
+            <button class="btn btn-dark" onclick="addGiftToCart('Нишевый гардероб «Вечер и День» (3×30 мл)', 24500)">В корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О БРЕНДЕ -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="atelier-frame">
+          <div class="atelier-emblem">S</div>
+          <p>GRASSE • PARIS • MOSCOW</p>
+          <span>EST. 2018</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">ФИЛОСОФИЯ ДОМА</span>
+        <h2 class="section-title">Парфюмерия как высокая поэзия</h2>
+        <p>
+          <strong>Scentoria</strong> создаёт ароматы вне времени и мимолетных трендов. Мы работаем с редкими абсолютами из Грасса, выдержанным маслом уда и натуральной серой амброй, настаивая каждую партию в течение 90 дней.
+        </p>
+        <p>
+          Каждый флакон выдувается вручную и полируется до зеркального блеска, превращаясь в арт-объект на вашем туалетном столике.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ И ФУТЕР -->
+  <footer class="footer" id="contacts">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">SCENTORIA</div>
+        <p class="footer-tagline">«Твой аромат. Твоя история.»<br>Международный дом нишевой парфюмерии.</p>
+      </div>
+      <div>
+        <h4>Бутики</h4>
+        <p>Москва, Столешников пер., 14</p>
+        <p>Санкт-Петербург, Большой пр. П.С., 58</p>
+        <p>Ежедневно с 10:00 до 22:00</p>
+      </div>
+      <div>
+        <h4>Клиентский сервис</h4>
+        <p>+7 (800) 555-35-90</p>
+        <p>concierge@scentoria.com</p>
+        <p>Бесплатная доставка с семплами</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SCENTORIA Haute Parfumerie. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- 4. МОДАЛЬНОЕ ОКНО СТРАНИЦЫ АРОМАТА (360° + ИНТЕРАКТИВНАЯ ПИРАМИДА НОТ) -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-window product-modal">
+      <button class="modal-close" id="closeProductModal">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПОДАРОЧНОЙ ОТКРЫТКИ -->
+  <div class="modal-overlay" id="giftModal">
+    <div class="modal-window small-modal">
+      <button class="modal-close" onclick="closeGiftModal()">✕</button>
+      <span class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</span>
+      <h3>Подарочная упаковка и открытка</h3>
+      <p class="modal-sub">Мы подпишем открытку каллиграфическим почерком на дизайнерской хлопковой бумаге.</p>
+      <label class="form-label">Текст поздравления:</label>
+      <textarea id="giftCardText" rows="4" placeholder="Например: Для самой особенной. Пусть этот аромат напоминает о наших лучших моментах..."></textarea>
+      <button class="btn btn-gold full-width" onclick="confirmGiftWrap()">Добавить в корзину за 1 500 ₽</button>
+    </div>
+  </div>
+
+  <!-- БОКОВАЯ ПАНЕЛЬ ИЗБРАННОГО -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="side-drawer" id="favDrawer">
+    <div class="drawer-header">
+      <h3>Избранные ароматы</h3>
+      <button class="modal-close" id="closeFavDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="favList"></div>
+  </aside>
+
+  <!-- БОКОВАЯ ПАНЕЛЬ КОРЗИНЫ И ОФОРМЛЕНИЯ ЗАКАЗА -->
+  <aside class="side-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Ваша корзина</h3>
+      <button class="modal-close" id="closeCartDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-footer" id="cartFooter"></div>
+  </aside>
+
+  <!-- Уведомление Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
